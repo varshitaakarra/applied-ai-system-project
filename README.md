@@ -153,11 +153,211 @@ The ranking reflects the Algorithm Recipe: the only song matching genre **and** 
 
 ---
 
+## System Evaluation Across User Profiles
+
+To stress-test the scoring logic, `python -m src.main` runs the recommender against seven profiles: three well-formed tastes, then four **adversarial / edge-case** profiles designed to see whether the scoring can be tricked or produce unexpected results.
+
+### Well-formed profiles
+
+**High-Energy Pop** — `{'genre': 'pop', 'mood': 'happy', 'energy': 0.9}`
+
+```
+  1. Sunrise City  —  Neon Echo
+     Score: 3.92
+     Why:   genre match (pop) (+2.0); mood match (happy) (+1.0); energy close to target (0.82) (+0.92)
+
+  2. Gym Hero  —  Max Pulse
+     Score: 2.97
+     Why:   genre match (pop) (+2.0); energy close to target (0.93) (+0.97)
+
+  3. Rooftop Lights  —  Indigo Parade
+     Score: 1.86
+     Why:   mood match (happy) (+1.0); energy close to target (0.76) (+0.86)
+
+  4. Storm Runner  —  Voltline
+     Score: 0.99
+     Why:   energy close to target (0.91) (+0.99)
+
+  5. Neon Overdrive  —  Pulsewave
+     Score: 0.95
+     Why:   energy close to target (0.95) (+0.95)
+```
+
+**Chill Lofi** — `{'genre': 'lofi', 'mood': 'chill', 'energy': 0.35, 'likes_acoustic': True}`
+
+```
+  1. Library Rain  —  Paper Lanterns
+     Score: 4.50
+     Why:   genre match (lofi) (+2.0); mood match (chill) (+1.0); energy close to target (0.35) (+1.00); acoustic feel (0.86) (+0.5)
+
+  2. Midnight Coding  —  LoRoom
+     Score: 4.43
+     Why:   genre match (lofi) (+2.0); mood match (chill) (+1.0); energy close to target (0.42) (+0.93); acoustic feel (0.71) (+0.5)
+
+  3. Focus Flow  —  LoRoom
+     Score: 3.45
+     Why:   genre match (lofi) (+2.0); energy close to target (0.40) (+0.95); acoustic feel (0.78) (+0.5)
+
+  4. Spacewalk Thoughts  —  Orbit Bloom
+     Score: 2.43
+     Why:   mood match (chill) (+1.0); energy close to target (0.28) (+0.93); acoustic feel (0.92) (+0.5)
+
+  5. Coffee Shop Stories  —  Slow Stereo
+     Score: 1.48
+     Why:   energy close to target (0.37) (+0.98); acoustic feel (0.89) (+0.5)
+```
+
+**Deep Intense Rock** — `{'genre': 'rock', 'mood': 'intense', 'energy': 0.9}`
+
+```
+  1. Storm Runner  —  Voltline
+     Score: 3.99
+     Why:   genre match (rock) (+2.0); mood match (intense) (+1.0); energy close to target (0.91) (+0.99)
+
+  2. Gym Hero  —  Max Pulse
+     Score: 1.97
+     Why:   mood match (intense) (+1.0); energy close to target (0.93) (+0.97)
+
+  3. Neon Overdrive  —  Pulsewave
+     Score: 0.95
+     Why:   energy close to target (0.95) (+0.95)
+
+  4. Iron Verdict  —  Ashfall
+     Score: 0.93
+     Why:   energy close to target (0.97) (+0.93)
+
+  5. Sunrise City  —  Neon Echo
+     Score: 0.92
+     Why:   energy close to target (0.82) (+0.92)
+```
+
+### Adversarial / edge-case profiles
+
+**Conflicting (loud + sad)** — `{'genre': 'pop', 'mood': 'sad', 'energy': 0.9}` — high energy paired with a sad mood, and `sad` is not a mood any song has.
+
+```
+  1. Gym Hero  —  Max Pulse
+     Score: 2.97
+     Why:   genre match (pop) (+2.0); energy close to target (0.93) (+0.97)
+
+  2. Sunrise City  —  Neon Echo
+     Score: 2.92
+     Why:   genre match (pop) (+2.0); energy close to target (0.82) (+0.92)
+
+  3. Storm Runner  —  Voltline
+     Score: 0.99
+     Why:   energy close to target (0.91) (+0.99)
+
+  4. Neon Overdrive  —  Pulsewave
+     Score: 0.95
+     Why:   energy close to target (0.95) (+0.95)
+
+  5. Iron Verdict  —  Ashfall
+     Score: 0.93
+     Why:   energy close to target (0.97) (+0.93)
+```
+
+*Result:* the `sad` mood simply never contributes points (no crash), so ranking degrades gracefully to genre + energy. The recommender can't detect that "loud + sad" is contradictory — it just drops the unmatched signal.
+
+**Nonexistent taste** — `{'genre': 'polka', 'mood': 'ecstatic', 'energy': 0.5}` — neither the genre nor the mood exists in the catalog.
+
+```
+  1. Island Time  —  Sunny Harbor
+     Score: 1.00
+     Why:   energy close to target (0.50) (+1.00)
+
+  2. Dust and Diesel  —  Cole Ridgeway
+     Score: 0.95
+     Why:   energy close to target (0.55) (+0.95)
+
+  3. Velour Nights  —  Sable Moon
+     Score: 0.92
+     Why:   energy close to target (0.58) (+0.92)
+
+  4. Midnight Coding  —  LoRoom
+     Score: 0.92
+     Why:   energy close to target (0.42) (+0.92)
+
+  5. Focus Flow  —  LoRoom
+     Score: 0.90
+     Why:   energy close to target (0.40) (+0.90)
+```
+
+*Result:* with no possible categorical match, ranking falls back entirely to energy similarity. It still returns 5 songs and never errors, but the "recommendation" is now purely energy-driven and arguably meaningless.
+
+**Minimal (energy only)** — `{'energy': 0.4}` — no `genre` or `mood` keys at all.
+
+```
+  1. Focus Flow  —  LoRoom
+     Score: 1.00
+     Why:   energy close to target (0.40) (+1.00)
+
+  2. Midnight Coding  —  LoRoom
+     Score: 0.98
+     Why:   energy close to target (0.42) (+0.98)
+
+  3. Coffee Shop Stories  —  Slow Stereo
+     Score: 0.97
+     Why:   energy close to target (0.37) (+0.97)
+
+  4. Library Rain  —  Paper Lanterns
+     Score: 0.95
+     Why:   energy close to target (0.35) (+0.95)
+
+  5. Paper Boats  —  June Hollow
+     Score: 0.93
+     Why:   energy close to target (0.33) (+0.93)
+```
+
+*Result:* the `.get()` guards in `score_song` handle the missing keys without a `KeyError`, confirming the scorer tolerates partial profiles.
+
+**Out-of-range energy** — `{'genre': 'edm', 'mood': 'euphoric', 'energy': 1.5}` — energy above the valid 0–1 range.
+
+```
+  1. Neon Overdrive  —  Pulsewave
+     Score: 3.45
+     Why:   genre match (edm) (+2.0); mood match (euphoric) (+1.0); energy close to target (0.95) (+0.45)
+
+  2. Iron Verdict  —  Ashfall
+     Score: 0.47
+     Why:   energy close to target (0.97) (+0.47)
+
+  3. Gym Hero  —  Max Pulse
+     Score: 0.43
+     Why:   energy close to target (0.93) (+0.43)
+
+  4. Storm Runner  —  Voltline
+     Score: 0.41
+     Why:   energy close to target (0.91) (+0.41)
+
+  5. Sunrise City  —  Neon Echo
+     Score: 0.32
+     Why:   energy close to target (0.82) (+0.32)
+```
+
+*Result — the most revealing case:* the energy term is `1 − |song.energy − 1.5|`, which is **not clamped**. Every energy contribution is depressed by 0.5, and if the target were pushed far enough out of range (e.g. `energy=2.5`) the term would go **negative** and start *penalizing* songs — inverting the ranking. The scorer trusts its input blindly; there is no validation that `energy ∈ [0, 1]`. A production version should clamp inputs or reject out-of-range values.
+
 ## Experiments You Tried
 
-Use this section to document the experiments you ran. For example:
+### Weight shift: 2× energy, ½ genre
 
-- What happened when you changed the weight on genre from 2.0 to 0.5
+I temporarily changed the weights in `score_song` — energy multiplier `1.0 → 2.0` and genre `2.0 → 1.0` — to test how sensitive the rankings are to the balance between a categorical taste match and a continuous one.
+
+The math stayed valid (energy still capped at its multiplier, so the score ceiling held at ~4.5). Example for **Deep Intense Rock** (`rock / intense / 0.9`):
+
+```
+Original weights                     Shifted weights (2x energy, 1/2 genre)
+1. Storm Runner    3.99              1. Storm Runner    3.98
+2. Gym Hero        1.97              2. Gym Hero        2.94
+3. Neon Overdrive  0.95              3. Neon Overdrive  1.90
+4. Iron Verdict    0.93              4. Iron Verdict    1.86
+5. Sunrise City    0.92              5. Sunrise City    1.84
+```
+
+**Finding — "different, not more accurate."** The #1 pick stayed the same for *all seven* profiles, because in this catalog the best song usually matches genre **and** mood **and** energy at once, so it wins under either weighting. What changed is the *spread*: energy-only songs jumped from ~0.9 to ~1.9, so Storm Runner's lead over the field collapsed from a 2.02-point gap to a 1.04-point gap. In other words, doubling energy makes *any* high-energy song competitive regardless of genre — which for a genre-loyal listener is arguably **less** accurate, not more. This confirmed the original hierarchy (genre 2.0 > energy-max 1.0) is the right call for keeping a wrong-genre song from crowding the list, so I reverted to the finalized weights.
+
+### Ideas for further experiments
+
 - What happened when you added tempo or valence to the score
 - How did your system behave for different types of users
 
