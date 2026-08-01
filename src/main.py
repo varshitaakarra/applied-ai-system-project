@@ -1,15 +1,21 @@
 """
 Command line runner for the Music Recommender Simulation.
 
-This file helps you quickly run and test your recommender.
+Pipeline:  load_songs -> agentic_recommend -> print
 
-You will implement the functions in recommender.py:
-- load_songs
-- score_song
-- recommend_songs
+The recommender's AI feature is an **agentic self-critique loop** (see
+``src/agent.py``): the deterministic rule-based scorer proposes a slate, then
+an agent reviews it for genre lock-in / filter-bubble bias and re-ranks if
+needed. The loop is Claude-driven when an API key is set, and falls back to a
+deterministic critic otherwise, so this file runs the same way for everyone.
 """
 
-from src.recommender import load_songs, recommend_songs
+import logging
+import os
+import sys
+
+from src.recommender import load_songs
+from src.agent import agentic_recommend
 
 
 # Named user preference profiles to evaluate the recommender against.
@@ -37,29 +43,43 @@ PROFILES = {
 }
 
 
-def print_recommendations(name: str, user_prefs: dict, recommendations: list) -> None:
+def print_recommendations(name: str, user_prefs: dict, result) -> None:
     """Print a formatted block of recommendations for one named profile."""
     print()
     print("=" * 64)
     print(f"  Profile: {name}")
     print(f"  Prefs:   {user_prefs}")
+    print(f"  Agent:   {result.mode} mode, {result.iterations} iteration(s)")
     print("=" * 64)
 
-    for rank, (song, score, explanation) in enumerate(recommendations, start=1):
+    for rank, (song, score, explanation) in enumerate(result.slate, start=1):
         print()
         print(f"  {rank}. {song['title']}  —  {song['artist']}")
         print(f"     Score: {score:.2f}")
         print(f"     Why:   {explanation}")
 
     print()
+    print(f"  Agent rationale: {result.rationale}")
+    print()
 
 
 def main() -> None:
+    logging.basicConfig(
+        level=os.environ.get("LOG_LEVEL", "INFO"),
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    )
+    # `python -m src.main --report` runs the reliability harness instead.
+    if "--report" in sys.argv:
+        from src.evaluate import main as report_main
+
+        report_main()
+        return
+
     songs = load_songs("data/songs.csv")
 
     for name, user_prefs in PROFILES.items():
-        recommendations = recommend_songs(user_prefs, songs, k=5)
-        print_recommendations(name, user_prefs, recommendations)
+        result = agentic_recommend(user_prefs, songs, k=5)
+        print_recommendations(name, user_prefs, result)
 
 
 if __name__ == "__main__":

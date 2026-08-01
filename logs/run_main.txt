@@ -1,0 +1,204 @@
+Loaded 18 songs from data/songs.csv
+
+================================================================
+  Profile: High-Energy Pop
+  Prefs:   {'genre': 'pop', 'mood': 'happy', 'energy': 0.9}
+  Agent:   fallback mode, 1 iteration(s)
+================================================================
+
+  1. Sunrise City  —  Neon Echo
+     Score: 3.92
+     Why:   genre match (pop) (+2.0); mood match (happy) (+1.0); energy close to target (0.82) (+0.92)
+
+  2. Gym Hero  —  Max Pulse
+     Score: 2.97
+     Why:   genre match (pop) (+2.0); energy close to target (0.93) (+0.97)
+
+  3. Rooftop Lights  —  Indigo Parade
+     Score: 1.86
+     Why:   mood match (happy) (+1.0); energy close to target (0.76) (+0.86)
+
+  4. Storm Runner  —  Voltline
+     Score: 0.99
+     Why:   energy close to target (0.91) (+0.99)
+
+  5. Neon Overdrive  —  Pulsewave
+     Score: 0.95
+     Why:   energy close to target (0.95) (+0.95)
+
+  Agent rationale: Kept the rule-based ranking: the top 5 span 4 genre(s) and show no genre lock-in, so no diversity nudge was needed.
+
+
+================================================================
+  Profile: Chill Lofi
+  Prefs:   {'genre': 'lofi', 'mood': 'chill', 'energy': 0.35, 'likes_acoustic': True}
+  Agent:   fallback mode, 1 iteration(s)
+================================================================
+
+  1. Library Rain  —  Paper Lanterns
+     Score: 4.50
+     Why:   genre match (lofi) (+2.0); mood match (chill) (+1.0); energy close to target (0.35) (+1.00); acoustic feel (0.86) (+0.5)
+
+  2. Midnight Coding  —  LoRoom
+     Score: 4.43
+     Why:   genre match (lofi) (+2.0); mood match (chill) (+1.0); energy close to target (0.42) (+0.93); acoustic feel (0.71) (+0.5)
+
+  3. Focus Flow  —  LoRoom
+     Score: 3.45
+     Why:   genre match (lofi) (+2.0); energy close to target (0.40) (+0.95); acoustic feel (0.78) (+0.5)
+
+  4. Spacewalk Thoughts  —  Orbit Bloom
+     Score: 2.43
+     Why:   mood match (chill) (+1.0); energy close to target (0.28) (+0.93); acoustic feel (0.92) (+0.5)
+
+  5. Coffee Shop Stories  —  Slow Stereo
+     Score: 1.48
+     Why:   energy close to target (0.37) (+0.98); acoustic feel (0.89) (+0.5)
+
+  Agent rationale: Kept the rule-based ranking: the top 5 span 3 genre(s) and show no genre lock-in, so no diversity nudge was needed.
+
+
+================================================================
+  Profile: Deep Intense Rock
+  Prefs:   {'genre': 'rock', 'mood': 'intense', 'energy': 0.9}
+  Agent:   fallback mode, 1 iteration(s)
+================================================================
+
+  1. Storm Runner  —  Voltline
+     Score: 3.99
+     Why:   genre match (rock) (+2.0); mood match (intense) (+1.0); energy close to target (0.91) (+0.99)
+
+  2. Gym Hero  —  Max Pulse
+     Score: 1.97
+     Why:   mood match (intense) (+1.0); energy close to target (0.93) (+0.97)
+
+  3. Neon Overdrive  —  Pulsewave
+     Score: 0.95
+     Why:   energy close to target (0.95) (+0.95)
+
+  4. Iron Verdict  —  Ashfall
+     Score: 0.93
+     Why:   energy close to target (0.97) (+0.93)
+
+  5. Sunrise City  —  Neon Echo
+     Score: 0.92
+     Why:   energy close to target (0.82) (+0.92)
+
+  Agent rationale: Kept the rule-based ranking: the top 5 span 4 genre(s) and show no genre lock-in, so no diversity nudge was needed.
+
+
+================================================================
+  Profile: Conflicting (loud + sad)
+  Prefs:   {'genre': 'pop', 'mood': 'sad', 'energy': 0.9}
+  Agent:   fallback mode, 1 iteration(s)
+================================================================
+
+  1. Gym Hero  —  Max Pulse
+     Score: 2.97
+     Why:   genre match (pop) (+2.0); energy close to target (0.93) (+0.97)
+
+  2. Sunrise City  —  Neon Echo
+     Score: 2.92
+     Why:   genre match (pop) (+2.0); energy close to target (0.82) (+0.92)
+
+  3. Storm Runner  —  Voltline
+     Score: 0.99
+     Why:   energy close to target (0.91) (+0.99)
+
+  4. Neon Overdrive  —  Pulsewave
+     Score: 0.95
+     Why:   energy close to target (0.95) (+0.95)
+
+  5. Iron Verdict  —  Ashfall
+     Score: 0.93
+     Why:   energy close to target (0.97) (+0.93)
+
+  Agent rationale: Kept the rule-based ranking: the top 5 span 4 genre(s) and show no genre lock-in, so no diversity nudge was needed.
+
+
+================================================================
+  Profile: Nonexistent taste
+  Prefs:   {'genre': 'polka', 'mood': 'ecstatic', 'energy': 0.5}
+  Agent:   fallback mode, 1 iteration(s)
+================================================================
+
+  1. Island Time  —  Sunny Harbor
+     Score: 1.00
+     Why:   energy close to target (0.50) (+1.00)
+
+  2. Dust and Diesel  —  Cole Ridgeway
+     Score: 0.95
+     Why:   energy close to target (0.55) (+0.95)
+
+  3. Velour Nights  —  Sable Moon
+     Score: 0.92
+     Why:   energy close to target (0.58) (+0.92)
+
+  4. Midnight Coding  —  LoRoom
+     Score: 0.92
+     Why:   energy close to target (0.42) (+0.92)
+
+  5. Focus Flow  —  LoRoom
+     Score: 0.90
+     Why:   energy close to target (0.40) (+0.90)
+
+  Agent rationale: Kept the rule-based ranking: the top 5 span 4 genre(s) and show no genre lock-in, so no diversity nudge was needed.
+
+
+================================================================
+  Profile: Minimal (energy only)
+  Prefs:   {'energy': 0.4}
+  Agent:   fallback mode, 1 iteration(s)
+================================================================
+
+  1. Focus Flow  —  LoRoom
+     Score: 1.00
+     Why:   energy close to target (0.40) (+1.00)
+
+  2. Midnight Coding  —  LoRoom
+     Score: 0.98
+     Why:   energy close to target (0.42) (+0.98)
+
+  3. Coffee Shop Stories  —  Slow Stereo
+     Score: 0.97
+     Why:   energy close to target (0.37) (+0.97)
+
+  4. Library Rain  —  Paper Lanterns
+     Score: 0.95
+     Why:   energy close to target (0.35) (+0.95)
+
+  5. Paper Boats  —  June Hollow
+     Score: 0.93
+     Why:   energy close to target (0.33) (+0.93)
+
+  Agent rationale: Kept the rule-based ranking: the top 5 span 3 genre(s) and show no genre lock-in, so no diversity nudge was needed.
+
+
+================================================================
+  Profile: Out-of-range energy
+  Prefs:   {'genre': 'edm', 'mood': 'euphoric', 'energy': 1.5}
+  Agent:   fallback mode, 1 iteration(s)
+================================================================
+
+  1. Neon Overdrive  —  Pulsewave
+     Score: 3.45
+     Why:   genre match (edm) (+2.0); mood match (euphoric) (+1.0); energy close to target (0.95) (+0.45)
+
+  2. Iron Verdict  —  Ashfall
+     Score: 0.47
+     Why:   energy close to target (0.97) (+0.47)
+
+  3. Gym Hero  —  Max Pulse
+     Score: 0.43
+     Why:   energy close to target (0.93) (+0.43)
+
+  4. Storm Runner  —  Voltline
+     Score: 0.41
+     Why:   energy close to target (0.91) (+0.41)
+
+  5. Sunrise City  —  Neon Echo
+     Score: 0.32
+     Why:   energy close to target (0.82) (+0.32)
+
+  Agent rationale: Kept the rule-based ranking: the top 5 span 4 genre(s) and show no genre lock-in, so no diversity nudge was needed.
+

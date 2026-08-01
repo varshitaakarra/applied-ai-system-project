@@ -1,0 +1,58 @@
+Loaded 18 songs from data/songs.csv
+============================================================
+  RELIABILITY REPORT
+============================================================
+  [PASS] [High-Energy Pop] returns exactly 5 songs
+  [PASS] [High-Energy Pop] no duplicate songs
+  [PASS] [High-Energy Pop] all songs are from the catalog
+  [PASS] [High-Energy Pop] every pick has a non-empty explanation
+  [PASS] [High-Energy Pop] all scores are finite numbers
+  [PASS] [High-Energy Pop] top pick has the highest score in the slate
+  [PASS] [High-Energy Pop] agent produced a non-empty rationale
+  [PASS] [Chill Lofi] returns exactly 5 songs
+  [PASS] [Chill Lofi] no duplicate songs
+  [PASS] [Chill Lofi] all songs are from the catalog
+  [PASS] [Chill Lofi] every pick has a non-empty explanation
+  [PASS] [Chill Lofi] all scores are finite numbers
+  [PASS] [Chill Lofi] top pick has the highest score in the slate
+  [PASS] [Chill Lofi] agent produced a non-empty rationale
+  [PASS] [Deep Intense Rock] returns exactly 5 songs
+  [PASS] [Deep Intense Rock] no duplicate songs
+  [PASS] [Deep Intense Rock] all songs are from the catalog
+  [PASS] [Deep Intense Rock] every pick has a non-empty explanation
+  [PASS] [Deep Intense Rock] all scores are finite numbers
+  [PASS] [Deep Intense Rock] top pick has the highest score in the slate
+  [PASS] [Deep Intense Rock] agent produced a non-empty rationale
+  [PASS] [Conflicting (loud + sad)] returns exactly 5 songs
+  [PASS] [Conflicting (loud + sad)] no duplicate songs
+  [PASS] [Conflicting (loud + sad)] all songs are from the catalog
+  [PASS] [Conflicting (loud + sad)] every pick has a non-empty explanation
+  [PASS] [Conflicting (loud + sad)] all scores are finite numbers
+  [PASS] [Conflicting (loud + sad)] top pick has the highest score in the slate
+  [PASS] [Conflicting (loud + sad)] agent produced a non-empty rationale
+  [PASS] [Nonexistent taste] returns exactly 5 songs
+  [PASS] [Nonexistent taste] no duplicate songs
+  [PASS] [Nonexistent taste] all songs are from the catalog
+  [PASS] [Nonexistent taste] every pick has a non-empty explanation
+  [PASS] [Nonexistent taste] all scores are finite numbers
+  [PASS] [Nonexistent taste] top pick has the highest score in the slate
+  [PASS] [Nonexistent taste] agent produced a non-empty rationale
+  [PASS] [Minimal (energy only)] returns exactly 5 songs
+  [PASS] [Minimal (energy only)] no duplicate songs
+  [PASS] [Minimal (energy only)] all songs are from the catalog
+  [PASS] [Minimal (energy only)] every pick has a non-empty explanation
+  [PASS] [Minimal (energy only)] all scores are finite numbers
+  [PASS] [Minimal (energy only)] top pick has the highest score in the slate
+  [PASS] [Minimal (energy only)] agent produced a non-empty rationale
+  [PASS] [Out-of-range energy] returns exactly 5 songs
+  [PASS] [Out-of-range energy] no duplicate songs
+  [PASS] [Out-of-range energy] all songs are from the catalog
+  [PASS] [Out-of-range energy] every pick has a non-empty explanation
+  [PASS] [Out-of-range energy] all scores are finite numbers
+  [PASS] [Out-of-range energy] top pick has the highest score in the slate
+  [PASS] [Out-of-range energy] agent produced a non-empty rationale
+  [PASS] [global] fallback output is deterministic
+  [PASS] [global] breaks a filter bubble (adds an off-genre pick)
+------------------------------------------------------------
+  51/51 reliability checks passed
+============================================================

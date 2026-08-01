@@ -1,0 +1,80 @@
+%% Music Recommender Simulation — System Architecture
+%% AI feature: Agentic Workflow (LLM self-critique + re-rank loop)
+%% Flow: input -> process -> output, with human/testing checkpoints on AI results.
+
+flowchart TB
+    %% ---------- INPUT ----------
+    subgraph INPUT["1 - INPUT"]
+        CSV[("data/songs.csv<br/>song catalog")]
+        PROFILE["UserProfile<br/>genre / mood / energy / likes_acoustic"]
+    end
+
+    %% ---------- PROCESS: deterministic core ----------
+    subgraph CORE["2 - SCORING ENGINE (deterministic, rule-based)"]
+        LOAD["load_songs()<br/>parse + type-cast CSV"]
+        SCORE["score_song()<br/>point-additive rule:<br/>genre +2, mood +1, energy, acoustic +0.5"]
+        RANK["recommend_songs()<br/>sort by score, take top-N"]
+    end
+
+    %% ---------- PROCESS: AI agentic layer ----------
+    subgraph AGENT["3 - AGENTIC WORKFLOW (AI feature)"]
+        PLAN["PLAN<br/>agent receives profile + goal"]
+        ACT["ACT<br/>tool call: score_candidates()"]
+        CHECK{"CHECK (LLM critic)<br/>filter bubble? genre lock-in?<br/>wrong-genre song on energy alone?"}
+        FIX["FIX<br/>re-rank / inject diverse pick<br/>via tools, then re-check"]
+        FINAL["submit_final_slate()<br/>final list + rationale"]
+    end
+
+    %% ---------- GUARDRAILS ----------
+    subgraph GUARD["GUARDRAILS & LOGGING"]
+        LOG["run log:<br/>each tool call, critique, revision"]
+        LIMIT["max-iterations cap<br/>+ graceful fallback critic<br/>(runs when no API key)"]
+    end
+
+    %% ---------- OUTPUT ----------
+    subgraph OUTPUT["4 - OUTPUT"]
+        RECS["Ranked recommendations<br/>+ per-song 'Why' + agent rationale"]
+    end
+
+    %% ---------- HUMAN / TESTING CHECKPOINTS ----------
+    subgraph VERIFY["5 - HUMAN & TESTING CHECKS ON AI RESULTS"]
+        PYTEST["pytest<br/>tests/test_recommender.py<br/>scoring + agent-output contract"]
+        EVAL["7-profile evaluation<br/>3 normal + 4 adversarial<br/>(stress-test the AI)"]
+        HUMAN["Human review<br/>README findings + model_card.md<br/>bias / fairness reflection"]
+    end
+
+    %% ---------- EDGES: main data flow ----------
+    CSV --> LOAD
+    PROFILE --> PLAN
+    LOAD --> SCORE
+    SCORE --> RANK
+
+    PLAN --> ACT
+    ACT -->|calls| RANK
+    RANK -->|candidate slate| CHECK
+    CHECK -->|"needs revision"| FIX
+    FIX --> ACT
+    CHECK -->|"looks good"| FINAL
+    FINAL --> RECS
+
+    %% ---------- EDGES: guardrails wrap the agent ----------
+    ACT -.-> LOG
+    CHECK -.-> LOG
+    FIX -.-> LOG
+    CHECK -.-> LIMIT
+    LIMIT -.->|"loop budget hit"| FINAL
+
+    %% ---------- EDGES: verification of AI output ----------
+    RECS --> PYTEST
+    RECS --> EVAL
+    RECS --> HUMAN
+    EVAL -.->|"findings feed prompt/weight tuning"| AGENT
+    HUMAN -.->|"documents limits & risks"| AGENT
+
+    %% ---------- styling ----------
+    classDef ai fill:#e8d5ff,stroke:#7b2fbe,color:#1a1a1a;
+    classDef check fill:#fff3cd,stroke:#c79100,color:#1a1a1a;
+    classDef verify fill:#d4f4dd,stroke:#1a8f43,color:#1a1a1a;
+    class PLAN,ACT,FIX,FINAL ai;
+    class CHECK check;
+    class PYTEST,EVAL,HUMAN verify;

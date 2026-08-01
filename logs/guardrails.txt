@@ -1,0 +1,47 @@
+GUARDRAIL & LOGGING EVIDENCE
+============================================================
+
+### Demo A: the agent logs its plan -> ACT -> CHECK -> FIX reasoning,
+###         and diversifies a genre-locked slate (bias guardrail).
+
+$ python3  (INFO logging; genre-lopsided catalog: 4 pop + 1 lofi)
+
+INFO recommender.agent: [fallback] ACT: scored 5 songs, took top 4.
+INFO recommender.agent: [fallback] CHECK: slate genres={'pop': 4}; dominant 'pop' at 100%.
+INFO recommender.agent: [fallback] FIX: injected diverse pick 'Lofi One' (lofi).
+
+  1. Pop A (pop)  score=4.00
+  2. Pop B (pop)  score=3.98
+  3. Pop C (pop)  score=2.95
+  4. Lofi One (lofi)  score=0.99
+  RATIONALE: Detected a 'pop' filter bubble (100% of the top 4). Replaced the weakest 'pop' pick with 'Lofi One' (lofi) to broaden exposure beyond the stated favorite genre — the same 'genre lock-in' risk noted in the README.
+
+============================================================
+### Demo B: guardrail — when the Claude LLM path is unavailable
+###         (anthropic package missing, or no/invalid API key),
+###         the agent degrades gracefully to the deterministic
+###         critic instead of crashing. (First profile shown.)
+
+$ LOG_LEVEL=INFO python3 -m src.main
+
+  Profile: High-Energy Pop
+  Prefs:   {'genre': 'pop', 'mood': 'happy', 'energy': 0.9}
+  Agent:   fallback mode, 1 iteration(s)
+================================================================
+
+  1. Sunrise City  —  Neon Echo
+     Score: 3.92
+     Why:   genre match (pop) (+2.0); mood match (happy) (+1.0); energy close to target (0.82) (+0.92)
+
+  2. Gym Hero  —  Max Pulse
+     Score: 2.97
+     Why:   genre match (pop) (+2.0); energy close to target (0.93) (+0.97)
+
+  3. Rooftop Lights  —  Indigo Parade
+     Score: 1.86
+     Why:   mood match (happy) (+1.0); energy close to target (0.76) (+0.86)
+
+  4. Storm Runner  —  Voltline
+     Score: 0.99
+     Why:   energy close to target (0.91) (+0.99)
+

@@ -37,15 +37,31 @@ class Recommender:
     def __init__(self, songs: List[Song]):
         self.songs = songs
 
+    @staticmethod
+    def _prefs_from_profile(user: UserProfile) -> Dict:
+        """Adapt a UserProfile dataclass to the dict score_song expects."""
+        return {
+            "genre": user.favorite_genre,
+            "mood": user.favorite_mood,
+            "energy": user.target_energy,
+            "likes_acoustic": user.likes_acoustic,
+        }
+
     def recommend(self, user: UserProfile, k: int = 5) -> List[Song]:
         """Return the top ``k`` songs ranked for the given user."""
-        # TODO: Implement recommendation logic
-        return self.songs[:k]
+        prefs = self._prefs_from_profile(user)
+        scored = sorted(
+            self.songs,
+            key=lambda song: score_song(prefs, song.__dict__)[0],
+            reverse=True,
+        )
+        return scored[:k]
 
     def explain_recommendation(self, user: UserProfile, song: Song) -> str:
         """Return a short human-readable reason why ``song`` was recommended."""
-        # TODO: Implement explanation logic
-        return "Explanation placeholder"
+        prefs = self._prefs_from_profile(user)
+        _, reasons = score_song(prefs, song.__dict__)
+        return "; ".join(reasons) if reasons else "no strong matches"
 
 def load_songs(csv_path: str) -> List[Dict]:
     """

@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.0.3, pluggy-1.6.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/varshitaa/Documents/GitHub/applied-ai-system-project
+plugins: anyio-4.13.0
+collecting ... collected 5 items
+
+tests/test_recommender.py::test_recommend_returns_songs_sorted_by_score PASSED [ 20%]
+tests/test_recommender.py::test_explain_recommendation_returns_non_empty_string PASSED [ 40%]
+tests/test_recommender.py::test_agentic_result_contract PASSED           [ 60%]
+tests/test_recommender.py::test_fallback_critic_breaks_the_filter_bubble PASSED [ 80%]
+tests/test_recommender.py::test_reliability_report_all_checks_pass PASSED [100%]
+
+============================== 5 passed in 0.01s ===============================
